@@ -21,7 +21,9 @@ def test_tc14_register_requires_privacy_agreement(driver, base_url, new_customer
 def test_tc15_register_rejects_invalid_email(driver, base_url, new_customer):
     page = RegisterPage(driver, base_url).open()
     page.register({**new_customer, "email": "not-an-email"})
-    assert any("E-Mail" in e for e in page.field_errors())
+    # The e-mail input is type="email", so the browser blocks submission itself.
+    assert page.email_validation_message() != ""
+    assert "account/register" in driver.current_url
 
 
 @pytest.mark.account

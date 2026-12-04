@@ -18,7 +18,7 @@ Each ID matches the automated test function with the same prefix (e.g. `test_tc0
 | TC12 | Cart | Fresh session | Open cart in a new session | Cart is empty |
 | TC13 | Account | Register | Submit valid details + agree | "Your Account Has Been Created!" |
 | TC14 | Account | Privacy agreement required | Submit without ticking agree | Warning mentions Privacy Policy |
-| TC15 | Account | Invalid email | Submit "not-an-email" | E-Mail field error shown |
+| TC15 | Account | Invalid email | Submit "not-an-email" | Browser blocks submission with an email validation message; stays on register page |
 | TC16 | Account | Duplicate email | Register, log out, register same email | "already registered" warning |
 | TC17 | Account | Login / logout | Register, log out, log in | Logout page shown, then My Account after login |
 | TC18 | Account | Wrong password | Log in with unknown credentials | "No match for E-Mail Address and/or Password" |

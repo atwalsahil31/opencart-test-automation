@@ -29,6 +29,10 @@ class RegisterPage(BasePage):
         self.wait.until(EC.url_contains("account/success"))
         return self.find((By.CSS_SELECTOR, "#content h1")).text
 
+    def email_validation_message(self):
+        """Browser-side (HTML5) validation message for the e-mail field, '' if valid."""
+        return self.driver.execute_script("return arguments[0].validationMessage;", self.find(self.EMAIL))
+
     def field_errors(self):
         self.wait.until(EC.visibility_of_element_located(self.FIELD_ERROR))
         return [e.text for e in self.driver.find_elements(*self.FIELD_ERROR) if e.text]

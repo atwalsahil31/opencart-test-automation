@@ -19,6 +19,9 @@ class SearchPage(BasePage):
         return self.find(self.CONTENT).text
 
     def open_result(self, name):
-        self.click((By.LINK_TEXT, name))
+        # Navigate via the result's link: a click can be intercepted by overlapping
+        # elements in the product grid, which isn't what these tests check.
+        link = self.find((By.XPATH, f"//div[contains(@class,'product-thumb')]//h4/a[normalize-space()='{name}']"))
+        self.driver.get(link.get_attribute("href"))
         from .product_page import ProductPage
         return ProductPage(self.driver, self.base_url)
