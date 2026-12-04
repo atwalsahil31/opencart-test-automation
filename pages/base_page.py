@@ -10,6 +10,7 @@ class BasePage:
     ALERT_SUCCESS = (By.CSS_SELECTOR, "#alert .alert-success")
     ALERT_DANGER = (By.CSS_SELECTOR, "#alert .alert-danger")
     CART_TOTAL = (By.CSS_SELECTOR, "#header-cart button")
+    CURRENCY_TOGGLE = (By.CSS_SELECTOR, "#form-currency .dropdown-toggle")
 
     def __init__(self, driver, base_url):
         self.driver = driver
@@ -52,6 +53,11 @@ class BasePage:
 
     def cart_summary(self):
         return self.find(self.CART_TOTAL).text
+
+    def switch_currency(self, code):
+        """Pick a currency from the header dropdown; the page reloads with converted prices."""
+        self.click(self.CURRENCY_TOGGLE)
+        self.click((By.CSS_SELECTOR, f"#form-currency a[href='{code}']"))
 
     @property
     def title(self):

@@ -9,6 +9,7 @@ class HomePage(BasePage):
     SEARCH_BUTTON = (By.CSS_SELECTOR, "#search button")
     FEATURED = (By.CSS_SELECTOR, ".product-thumb")
     TOP_MENU = (By.CSS_SELECTOR, "#menu .nav-link")
+    FEATURED_PRICES = (By.CSS_SELECTOR, ".product-thumb .price-new")
 
     def open(self):
         return self.open_route("common/home")
@@ -24,3 +25,6 @@ class HomePage(BasePage):
 
     def menu_items(self):
         return [el.text.strip() for el in self.find_all(self.TOP_MENU) if el.text.strip()]
+
+    def featured_prices(self):
+        return [el.text.strip() for el in self.find_all(self.FEATURED_PRICES)]
