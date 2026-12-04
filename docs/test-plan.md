@@ -8,6 +8,8 @@ Customer-facing storefront of OpenCart 4.0.2.3 with the default theme and demo c
 | Home page, navigation menu | Admin panel |
 | Product search | Payment gateways and real orders |
 | Product page, add to cart | Shipping-rate calculation |
+| Category browsing, sorting, currency switch | Order placement after checkout entry |
+| Product comparison, wish list | |
 | Cart: list, update quantity, remove | Performance and load testing |
 | Account: register, login, logout, validation | Security testing |
 

@@ -22,3 +22,11 @@ Each ID matches the automated test function with the same prefix (e.g. `test_tc0
 | TC16 | Account | Duplicate email | Register, log out, register same email | "already registered" warning |
 | TC17 | Account | Login / logout | Register, log out, log in | Logout page shown, then My Account after login |
 | TC18 | Account | Wrong password | Log in with unknown credentials | "No match for E-Mail Address and/or Password" |
+| TC19 | Catalog | Category page | Open the Desktops category | Heading "Desktops"; at least one product |
+| TC20 | Catalog | Sort by price | Desktops, sort Price (Low > High) | Displayed prices are non-decreasing |
+| TC21 | Catalog | Sort by name | Desktops, sort Name (A - Z) | Product names in alphabetical order |
+| TC22 | Catalog | Currency switch | Pick Euro in the header currency menu | Every featured price shows "€" and no "$" |
+| TC23 | Catalog | Product comparison | Add MacBook to comparison, open comparison page | Success alert; "Product Comparison" lists MacBook |
+| TC24 | Wishlist | Guest wishlist | Add MacBook to wish list while logged out | Alert asks the guest to log in or register |
+| TC25 | Wishlist | Customer wishlist | Register, add MacBook to wish list | "Success: You have added MacBook to your wish list" |
+| TC26 | Checkout | Checkout entry | Add MacBook, open checkout | Heading "Checkout"; guest and register options offered |

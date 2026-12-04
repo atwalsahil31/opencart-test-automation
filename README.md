@@ -10,7 +10,7 @@ On every push, GitHub Actions installs a fresh OpenCart 4.0.2.3 store with demo 
 
 ## What is covered
 
-18 test cases across the main customer journeys. Full table: [docs/test-cases.md](docs/test-cases.md). Scope and approach: [docs/test-plan.md](docs/test-plan.md).
+26 test cases across the main customer journeys. Full table: [docs/test-cases.md](docs/test-cases.md). Scope and approach: [docs/test-plan.md](docs/test-plan.md).
 
 | Area | Checks |
 |---|---|
@@ -18,6 +18,8 @@ On every push, GitHub Actions installs a fresh OpenCart 4.0.2.3 store with demo 
 | Search | header search, case-insensitivity, no-result message |
 | Product & cart | product details, add to cart, quantity update, remove, empty cart |
 | Account | register, privacy-policy and email validation, duplicate email, login/logout, wrong password |
+| Catalog | category page, sort by price and by name, currency switch to Euro, product comparison |
+| Wishlist & checkout | guest wishlist prompt, customer wishlist, checkout entry with guest/register options |
 
 ## Project layout
 
@@ -37,10 +39,14 @@ Requires Python 3.10+, Google Chrome and an OpenCart 4.0.x storefront with the d
 pip install -r requirements.txt
 pytest --base-url http://localhost:8080/          # headless
 pytest --base-url http://localhost:8080/ --headed # watch the browser
-pytest -m cart                                    # one area only
+pytest -m cart                                    # one area only (smoke, search, cart, catalog, account, checkout)
 ```
 
 An HTML report is written to `reports/report.html`, with screenshots of any failures in `reports/screenshots/`.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
 
 ## Tech
 

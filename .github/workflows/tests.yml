@@ -4,6 +4,8 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * *"   # nightly, so the badge reflects the current OpenCart release setup
 
 jobs:
   selenium:
@@ -65,7 +67,21 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run Selenium suite
-        run: pytest -v --base-url "$OPENCART_URL"
+        run: pytest -v --base-url "$OPENCART_URL" --junitxml=reports/junit.xml
+
+      - name: Summarise results
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import xml.etree.ElementTree as ET
+          s = ET.parse("reports/junit.xml").getroot()
+          s = s if s.tag == "testsuite" else s[0]
+          t, f, e, k = (int(s.get(x, 0)) for x in ("tests", "failures", "errors", "skipped"))
+          print(f"### OpenCart UI tests: {t - f - e - k}/{t} passed")
+          for c in s.iter("testcase"):
+              bad = c.find("failure") is not None or c.find("error") is not None
+              print(f"- {'FAIL' if bad else 'pass'} `{c.get('name')}`")
+          PY
 
       - name: Upload report
         if: always()
