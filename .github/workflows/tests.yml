@@ -1,0 +1,77 @@
+name: UI tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  selenium:
+    runs-on: ubuntu-latest
+    env:
+      OPENCART_VERSION: 4.0.2.3
+      OPENCART_URL: http://localhost:8080/
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: opencart
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="mysqladmin ping -proot" --health-interval=5s
+          --health-timeout=5s --health-retries=20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          extensions: mysqli, gd, curl, zip, mbstring
+
+      - name: Download OpenCart ${{ env.OPENCART_VERSION }}
+        run: |
+          curl -fsSL -o oc.zip "https://github.com/opencart/opencart/releases/download/${OPENCART_VERSION}/opencart-${OPENCART_VERSION}.zip"
+          unzip -q oc.zip -d oc
+          INSTALL=$(find oc -path '*/install/cli_install.php' | head -1)
+          echo "OC_ROOT=$(realpath "$(dirname "$INSTALL")/..")" >> "$GITHUB_ENV"
+
+      - name: Install OpenCart with demo data
+        run: |
+          cd "$OC_ROOT"
+          cp config-dist.php config.php
+          cp admin/config-dist.php admin/config.php
+          php install/cli_install.php install \
+            --username admin --password "ci-$(openssl rand -hex 6)" --email admin@example.com \
+            --http_server "$OPENCART_URL" \
+            --db_driver mysqli --db_hostname 127.0.0.1 --db_username root --db_password root \
+            --db_database opencart --db_port 3306 --db_prefix oc_
+          rm -rf install
+
+      - name: Start storefront
+        run: |
+          cd "$OC_ROOT"
+          nohup php -S 0.0.0.0:8080 > /tmp/php-server.log 2>&1 &
+          for i in $(seq 1 30); do curl -fs "$OPENCART_URL" > /dev/null && break; sleep 1; done
+          curl -fs "$OPENCART_URL" | grep -q "Your Store"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install test dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Selenium suite
+        run: pytest -v --base-url "$OPENCART_URL"
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: |
+            reports/
+            /tmp/php-server.log
